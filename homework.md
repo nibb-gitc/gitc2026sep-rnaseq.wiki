@@ -48,7 +48,7 @@ man
 * [問題資料](https://github.com/nibb-gitc/gitc2026sep-rnaseq/blob/main/documents/homework_ngsE.pdf)
 
 * 参考資料
-    + [NGS基本データフォーマット（コーステキスト）](https://github.com/nibb-unix/gitc202608-unix/blob/main/textbook/4_format.pdf)
+    + [バイオインフォマティクス基本データフォーマット（コーステキスト）](https://github.com/nibb-unix/gitc202608-unix/blob/main/textbook/4_format.pdf)
     + [バイオインフォマティクス基本ツール（コーステキスト）](https://github.com/nibb-unix/gitc202608-unix/blob/main/textbook/5_1_基本ツール.pdf)
 
 2. RNA-seq解析ソフトウェア「bowtie2」と「samtools」はそれぞれ何の目的で使われるものか、上記のコーステキストと併せて下記の公式マニュアルも参照して理解しておくこと
