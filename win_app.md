@@ -85,10 +85,11 @@ git clone https://github.com/TransDecoder/TransDecoder
 ```
 
 10. [NCBI SRA toolkit](https://trace.ncbi.nlm.nih.gov/Traces/sra/sra.cgi?view=software) から Ubuntu Linux64 bit architecture をダウンロードして解凍する。
-* 下記のコマンドでできる ```sratoolkit.3.0.0-ubuntu64/bin``` の下にソフトウェアができる
+* 下記のコマンドでできる ```sratoolkit.3.4.1-ubuntu64/bin``` の下にソフトウェアができる
 
 ```
-tar zxvf sratoolkit.3.0.0-ubuntu64.tar.gz
+tar zxvf sratoolkit.3.4.1-ubuntu64.tar.gz
+# 自分がダウンロードしたバージョンを確認し、適宜変更すること
 ```
 
 11. [Trinityrnaseq](https://github.com/trinityrnaseq/trinityrnaseq/wiki)
