@@ -100,7 +100,7 @@ cd busco/
 上記まで終えた状態で、```~/busco/bin/busco``` が busco コマンドとなる
 
 
-10. [eggnog-mapper](http://eggnog-mapper.embl.de/)  のインストール　**50GBの空き容量が必要です。**
+10. [eggnog-mapper](https://github.com/eggnogdb/eggnog-mapper )  のインストール　**50GBの空き容量が必要です。**
 
 
 11. brew の pip3 で eggnog-mapper をインストール（依存関係にある numpy, biopython, psutil も自動でインストールされます）
