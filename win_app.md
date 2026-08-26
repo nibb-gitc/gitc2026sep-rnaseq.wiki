@@ -126,7 +126,7 @@ python3 setup.py install
 * 上記まで完了した状態で、```~/busco/bin/busco``` が buscoのアプリケーションです
 
 
-13. [eggnog-mapper](http://eggnog-mapper.embl.de/) のインストール　**50GBの空き容量が必要です。**
+13. [eggnog-mapper](https://github.com/eggnogdb/eggnog-mapper ) のインストール　**50GBの空き容量が必要です。**
 * pip3 をインストール
 ```
 sudo apt install python3-pip
