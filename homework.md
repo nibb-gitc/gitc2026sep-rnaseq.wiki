@@ -8,7 +8,7 @@
 
 本講義を受講される前提としての宿題は下記に挙げましたが、可能な限り、
 
-2026年8月に開催された、NGS解析入門 [「UNIX・R・NGSの基礎」](https://github.com/nibb-unix/gitc202608-unix/wiki) 
+2026年8月に開催された、インフォマティクス入門 [「UNIX・R・NGSの基礎」](https://github.com/nibb-unix/gitc202608-unix/wiki) 
 講義資料を参考にし、理解に努めてください。
 
 
