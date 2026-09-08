@@ -46,7 +46,7 @@ The copyright of the lecture materials belongs to the National Institute for Bas
 
 * [[Exercise]]
 
-### サンプルデータ
+### サンプルデータ 9/8(火)公開
 
 * [[sample_data|https://www.nibb.ac.jp/gitc/dataset/gitc202609.html]]
 
