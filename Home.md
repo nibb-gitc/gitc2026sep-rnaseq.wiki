@@ -20,9 +20,11 @@
 
 * [[program|program]]
 
-## 講義資料 9/8(火)公開
+## 講義資料
 
 カラー版PDF(正常に表示されない場合はダウンロードしてご覧ください)
+
+9/8(火)公開
 
 * [[演習環境への移動(Move to an exercise environment)|https://github.com/nibb-gitc/gitc2026sep-rnaseq/blob/main/documents/%E6%BC%94%E7%BF%92%E7%92%B0%E5%A2%83%E3%81%B8%E3%81%AE%E7%A7%BB%E5%8B%95.pdf]]
 * 0. [[Introduction|]]
