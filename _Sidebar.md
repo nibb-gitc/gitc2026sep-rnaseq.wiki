@@ -14,7 +14,7 @@
   * [[聴講生の方|]]
 
 ## 参考
-* [[GITC NGS解析入門 Wiki|https://github.com/nibb-unix/gitc202608-unix/wiki]]
+* [[GITC インフォマティクス入門 Wiki|https://github.com/nibb-unix/gitc202608-unix/wiki]]
 
 ### 特別企画
 *  [[インストール不具合に回答|installfaq]]
