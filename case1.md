@@ -120,7 +120,7 @@ Salmonを使って、RNA-seq readsをreference transcriptomeに対応づけ、�
 $ salmon index -t Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa -i At.reference_transcripts.salmon.idx -k 31
 ```
 
-(発展)　この演習では、解析の基本的な流れを理解することを目的として、transcript配列のみからindexを作成する。一方、実際のRNA-seq解析では、ゲノム配列をdecoyとして加えた decoy-aware index を用いることが推奨されている。これにより、transcriptと類似したゲノム領域への誤ったmappingを抑えることができる。decoy-aware indexingの具体的な方法については、[[case1-supp]] を参照すること。具体的な方法は、こちら => [case1-supp](https://github.com/nibb-gitc/gitc2025sep-rnaseq/wiki/case1-supp)
+(発展)　この演習では、解析の基本的な流れを理解することを目的として、transcript配列のみからindexを作成する。一方、実際のRNA-seq解析では、ゲノム配列をdecoyとして加えた decoy-aware index を用いることが推奨されている。これにより、transcriptと類似したゲノム領域への誤ったmappingを抑えることができる。decoy-aware indexingの具体的な方法はこちら => [case1-supp](https://github.com/nibb-gitc/gitc2025sep-rnaseq/wiki/case1-supp)
 
 
 ### Mapping and quantification
