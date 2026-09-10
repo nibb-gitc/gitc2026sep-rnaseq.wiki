@@ -9,20 +9,17 @@ Copyright: Shuji Shigenobu <shige@nibb.ac.jp> (NIBB)
 * 受講生: 本練習問題は、RCCSのLinux環境で解析する。
 * 聴講生: [解析用ソフトウェアを自身のPCにインストールする方法](https://github.com/nibb-gitc/gitc2025sep-rnaseq/wiki/Mac_app) を参考に、自身の端末で作業を行う。
 
-transcript base のRNA-seq解析の基本的なパイプラインを学ぶ。発現量推定と発現比較解析までのプロトコルを具体的なスクリプトやコマンドを追って説明する。
+この練習問題では、トランスクリプトーム参照型RNA-seq解析の基本的なパイプラインを学ぶ。具体的なスクリプトやコマンドを実行しながら、RNA-seqリードからの発現量推定と発現変動解析までの一連の流れを学習する。
 
-実験デザイン：シロイヌナズナ _Arabidopsis thaliana_ を明条件(L)と暗条件(D)で育て、それぞれ3個体からRNAを抽出して (three biological replicates)、illumina TruSeq kitでRNA-seqライブラリを作製した（ライブラリの平均長は200bp、SD=±50bpであった）。それらを、イルミナシーケンサーMiSeqでシーケンスした(片側76base シーケンス)。明暗 (L vs D) の条件の差で発現の異なる遺伝子を同定したい。
+実験デザイン：シロイヌナズナ *Arabidopsis thaliana* を明条件（L）と暗条件（D）で育て、それぞれ3個体からRNAを抽出した（3 biological replicates）。Illumina TruSeq kitを用いてRNA-seqライブラリを作製し（ライブラリの平均長200 bp、SD = ±50 bp）、Illumina MiSeqで76 bp single-end sequencingを行った。本解析では、明条件と暗条件（L vs D）の間で発現量が異なる遺伝子を同定する。
 
+解析の流れは以下の通りである。
 
-```
-[Strategy]
-1. mapping reads to transcriptome reference and abundance estimation
-   tool: salmon
-   
-2. differential expression analysis
-   tool: edgeR
+1. リードを参照トランスクリプトームに対応づけ、発現量を推定する
+   - 使用するソフトウェア：Salmon
 
-```
+2. 発現変動解析を行う
+   - 使用するソフトウェア：edgeR
 
 ## Setup
 
