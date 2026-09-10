@@ -10,8 +10,8 @@
 * [[よくある質問|FAQ]]
 * [[正誤表|Errata]]
 * 受講後アンケート
-  * [[受講生の方|]]
-  * [[聴講生の方|]]
+  * [[受講生の方|https://forms.gle/g3owvDRGiBzVYQ7q9]]
+  * [[聴講生の方|https://forms.gle/7x3pjSZUvB93PAgj9]]
 
 ## 参考
 * [[GITC インフォマティクス入門 Wiki|https://github.com/nibb-unix/gitc202608-unix/wiki]]
