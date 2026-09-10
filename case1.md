@@ -207,9 +207,9 @@ AT5G67440.1	3	2	9	15	10	5
 
 ## Data check and scatter plot
 
-複雑な統計計算で発現変動解析をあれこれ行なう前に、簡単なデータチェックをしておく。
+本格的な発現変動解析に進む前に、まずカウントデータを簡単に確認しておく。
 
-以下、R環境で。Rはローカル環境で実行するので、RCCS上で得られた、salmon_quant.txt　ファイルをscpでローカルにコピーする必要がある。
+以下の解析はR環境で行う。ここではRをローカル環境で実行するため、RCCS上で作成した `salmon_quant.txt` を `scp` でローカルPCにコピーする。
 
 [from your computer]
 
@@ -219,7 +219,9 @@ UNIX環境
 $ scp XXX@ccfep.ims.ac.jp:{PATH_TO_CASE1}/salmon_quant.txt ./
 ```
 
-R環境
+### Import data into R
+
+Rを起動し、カウントデータを読み込む。
 
 ```R
 > library(edgeR)
@@ -241,7 +243,7 @@ AT1G01050.1            28            15
 AT1G01060.1             0             1
 ```
 
-カラム名の"salmon_out_"が冗長なので削除して、D1, D2などの名前に変更する。
+カラム名の salmon_out_ は冗長なので削除し、D1, D2, L1 などのサンプル名に変更する。
 
 ```R
 > new.colnames <- sub("salmon_out_", "", colnames(dat))
@@ -256,9 +258,11 @@ AT5G67520.1 2.00  2  0.000  0  3.000  0
 AT5G67490.1 2.00  8 10.000 14 11.000 11
 ```
 
-OK.
+これで、各行がtranscript、各列がサンプルに対応するカウント行列が準備できた。
 
-scatter plot を描いてみよう
+### Scatter plot
+
+サンプル間の発現パターンをscatter plotで比較してみよう。
 
 ```R
 (example of scatter plot)
@@ -272,6 +276,8 @@ scatter plot を描いてみよう
 > plot(dat$D1 + 1, dat$D2+1, log="xy")
 > plot(dat$D1 + 1, dat$L1+1, log="xy")
 ```
+
+同じ条件のbiological replicates同士と、異なる条件のサンプル間で、点の分布にどのような違いがあるか観察してみよう。
 
 ## edgeR Data import
 
