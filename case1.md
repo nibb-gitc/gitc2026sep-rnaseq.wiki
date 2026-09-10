@@ -23,7 +23,7 @@ Copyright: Shuji Shigenobu <shige@nibb.ac.jp> (NIBB)
 
 ## Setup
 
-RCCSのLinux環境で作業する。RCCSにsshでログインし、case1ディレクトリを作りその下で解析しよう。
+RCCSのLinux環境で作業する。RCCSにsshでログインし、`case`ディレクトリを作成して、その中で解析を行う。
 
 ```
 $ mkdir case1
@@ -37,6 +37,9 @@ $ cd case1
 * salmon, R, edgeR, 
 
 ### Data set
+
+データは以下のディレクトリにある。
+
 [~/gitc/data/EX/case1/]
 ```
 data/
@@ -55,15 +58,15 @@ data/
 
 ## Prepare reference transcripts
 
-transcript-base RNA-seq パイプラインで、referenceに何を使うかはとても重要です。ここでは、JGIのPhytozome (https://phytozome.jgi.doe.gov/pz/portal.html) が整理した、Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.gz をリファレンスとして使うことにします。１遺伝子につき代表的なスプライシングバリアントが１つ選ばれているので、得られた結果の解釈やその後の解析がgene単位でやりやすいためです。
+トランスクリプトーム参照型RNA-seq解析では、どの配列セットをリファレンスとして用いるかが重要である。ここでは、JGIのPhytozome ([https://phytozome.jgi.doe.gov/pz/portal.html](https://phytozome.jgi.doe.gov/pz/portal.html)) から取得した `Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.gz` をリファレンスとして使用する。このファイルには、1遺伝子につき代表的なtranscriptが1つ収録されている。複数のsplicing isoformを含むリファレンスと比べて、発現量をgene単位で扱いやすく、得られた結果の解釈やその後の解析も比較的単純になる。
 
-```sh
+```bash
 $ cp ~/gitc/data/EX/case1/Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.gz ./
 $ gunzip Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.gz
 ```
-解凍したreference transcript のファイルには幾つtranscriptが含まれているか確認しておきましょう。
+解凍したreference transcriptファイルに、いくつのtranscriptが含まれているか確認しておこう。
 
-```sh
+```bash
 # 方法１
 $ grep "^>" Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa |wc
 
@@ -76,11 +79,11 @@ Athaliana_....fa  FASTA   DNA     27,416  40,622,613       21  1,481.7   16,347
 ```
 ## Prepare Illumina read files
 
-Six Illumina read files are saved in ~/gitc/data/EX/case1/IlluminaReads
+6つのIllumina readファイルが ~/gitc/data/EX/case1/IlluminaReads/ に保存されている。
 
-まずはlsコマンドでファイルサイズなどを確認
+まず、ls コマンドを使ってファイル名やファイルサイズを確認する。
 
-```sh
+```bash
 $ ls -lh  ~/gitc/data/EX/case1/IlluminaReads/
 total 486M
 -rw-r--r-- 1 shige analyins 77M Mar  1  2018 D1_R1.fastq
@@ -91,7 +94,7 @@ total 486M
 -rw-r--r-- 1 shige analyins 77M Mar  1  2018 L3_R1.fastq
 ```
 
-それぞれのファイルが何本のリードを含んでいるかを確認しておく。
+次に、それぞれのFASTQファイルに何本のreadが含まれているか確認する。
 
 ```bash
 $ seqkit stats ~/gitc/data/EX/case1/IlluminaReads/*fastq
@@ -107,17 +110,17 @@ data/EX/case1/IlluminaReads/L3_R1.fastq  FASTQ   DNA    382,669  28,988,314     
 
 ## Mapping Illumina Reads to Reference and quantification 
 
-Salmon を使って、リードのマッピングとカウントを同時に行う。
+Salmonを使って、RNA-seq readsをreference transcriptomeに対応づけ、各transcriptの発現量を推定する。
 
 ### Build salmon index
 
-まず、reference をindexing。この作業は一度やればよい。
+まず、reference transcriptomeからSalmonのindexを作成する。この作業は同じreferenceを使用する限り、一度行えばよい。
 
 ```
 $ salmon index -t Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa -i At.reference_transcripts.salmon.idx -k 31
 ```
 
-(発展)　通常は上記の通り、transcriptのインデクシングのみで十分だが、より正確性を高めるためには、decoy-aware なindexingが推奨されている。具体的な方法は、こちら => [case1-supp](https://github.com/nibb-gitc/gitc2025sep-rnaseq/wiki/case1)
+(発展)　この演習では、解析の基本的な流れを理解することを目的として、transcript配列のみからindexを作成する。一方、実際のRNA-seq解析では、ゲノム配列をdecoyとして加えた decoy-aware index を用いることが推奨されている。これにより、transcriptと類似したゲノム領域への誤ったmappingを抑えることができる。decoy-aware indexingの具体的な方法については、[[case1-supp]] を参照すること。具体的な方法は、こちら => [case1-supp](https://github.com/nibb-gitc/gitc2025sep-rnaseq/wiki/case1-supp)
 
 
 ### Mapping and quantification
