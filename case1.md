@@ -376,6 +376,24 @@ AT4G14130.1  -6.105307  9.702112 4.758250e-103  1.299098e-99
 > write.table(de.sorted$table, "de.txt", sep="\t", quote=F)
 ```
 
+### Biological interpretation of DEGs
+
+
+発現変動解析で上位に検出された遺伝子について、その生物学的な意味を調べてみよう。
+
+`topTags()` の結果では、最上位の遺伝子は `AT1G29920.1` であった。
+
+**Q. `AT1G29920` はどのような遺伝子だろうか。NCBI Geneなどのpublic databaseを使って遺伝子機能を調べてみよう。**
+
+NCBI Gene:
+https://www.ncbi.nlm.nih.gov/gene/839870
+
+`AT1G29920` は **CAB2 (chlorophyll A/B-binding protein 2)** をコードする遺伝子である。CAB2は、光化学系IIに付随するlight-harvesting complexの構成タンパク質であり、光合成に関与する。
+
+今回の解析では `AT1G29920` のlogFCは正の大きな値を示しており、暗条件（D）よりも明条件（L）で強く発現している。光を受けた植物で光捕集に関わる遺伝子の発現が高くなるという結果は、生物学的にも妥当である。
+
+このように、発現変動解析では統計的に有意な遺伝子を列挙するだけでなく、上位遺伝子の機能を調べ、実験条件と整合する変化が得られているかを確認することが重要である。
+
 ## Result evaluation
 
 有意に発現変動している遺伝子はいくつあるのか。例えば、LでDより２倍以上高発現し (logFC > log2(2))、FDR < 0.01 の遺伝子の数は、以下で求められる。
