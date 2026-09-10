@@ -320,6 +320,22 @@ TMM normalization後のCPMを計算し、タブ区切りテキストファイル
 > write.table(D.cpm.tmm, file="cpm.tmm.txt", sep="\t", quote=F)
 ```
 
+### MA plot and MDS plot
+
+plotSmear (edgeRに含まれるMA描画ツール) でMA plotを描いてみよう。
+
+```
+plotSmear(D, pair=c("D", "L")
+```
+
+MDS plotを用いると、サンプル間の発現パターンの類似性を概観できる。
+
+```R
+plotMDS(D)
+```
+同じ条件のbiological replicatesが互いに近く配置されるか、また明条件（L）と暗条件（D）のサンプルがどのように分離するかを確認してみよう。
+
+MDS plotでは点と点の距離がサンプル間の違いを表す。各軸そのものに、あらかじめ特定の生物学的意味が与えられているわけではないことに注意する。
 
 ## Differential expression analysis
 
@@ -341,6 +357,7 @@ edgeRでは、RNA-seqのカウントデータを負の二項分布でモデル�
 
 次に、暗条件（D）と明条件（L）の発現量を比較する。
 
+```
 > de <- exactTest(D, pair=c("D", "L"))
 ```
 
@@ -396,16 +413,17 @@ https://www.ncbi.nlm.nih.gov/gene/839870
 
 ## Result evaluation
 
-有意に発現変動している遺伝子はいくつあるのか。例えば、LでDより２倍以上高発現し (logFC > log2(2))、FDR < 0.01 の遺伝子の数は、以下で求められる。
+有意に発現変動している遺伝子がいくつあるか確認してみよう。
+
+例えば、明条件（L）で暗条件（D）より2倍以上高発現し（`logFC > log2(2)`）、かつFDR < 0.01の遺伝子数は、以下のように求められる。
 
 ```R
 > sum(de.sorted$table$FDR<0.01 & de.sorted$table$logFC > log2(2))
 ```
 
-edgeRの command `decideTestsDGE`も便利。(新しいedgeR ver.4以降では、decideTests)
+edgeRに含まれる decideTests() 関数を使うと、発現上昇、発現低下、有意差なしの遺伝子数をまとめて確認できる。
 
 ```R
-使い方例
 > summary(decideTestsDGE(de, p.value=0.01, lfc=1))
          L-D
 Down     504
@@ -415,18 +433,7 @@ Up       907
 
 (edgeRのバージョンによって多少結果は異なる)。
 
-plotSmear (edgeRに含まれるMA描画ツール) でMA plotを描いてみよう。
 
-```
-de.names <- row.names(D[decideTestsDGE(de, p.value=0.01) !=0, ])
-plotSmear(D, de.tags=de.names)
-```
-
-MDS plotを行なうと、ライブラリ間の発現パターンの類似性をおおざっぱにとらえることができる。
-
-```R
-plotMDS(D)
-```
 
 ## Revision History
 
