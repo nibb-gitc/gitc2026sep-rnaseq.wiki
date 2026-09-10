@@ -120,7 +120,7 @@ Salmon を使って、リードのマッピングとカウントを同時に行�
 $ salmon index -t Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa -i At.reference_transcripts.salmon.idx -k 31
 ```
 
-(発展)　通常は上記の通り、transcriptのインデクシングのみで十分だが、より正確性を高めるためには、decoy-aware なindexingが推奨されている。具体的な方法は、こちら => [[case1-supp]]
+(発展)　通常は上記の通り、transcriptのインデクシングのみで十分だが、より正確性を高めるためには、decoy-aware なindexingが推奨されている。具体的な方法は、こちら => [case1-supp](https://github.com/nibb-gitc/gitc2025sep-rnaseq/wiki/case1)
 
 
 ### Mapping and quantification
