@@ -123,21 +123,27 @@ $ salmon index -t Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa -i At
 (発展)　この演習では、解析の基本的な流れを理解することを目的として、transcript配列のみからindexを作成する。一方、実際のRNA-seq解析では、ゲノム配列をdecoyとして加えた decoy-aware index を用いることが推奨されている。これにより、transcriptと類似したゲノム領域への誤ったmappingを抑えることができる。decoy-aware indexingの具体的な方法はこちら => [case1-supp](https://github.com/nibb-gitc/gitc2025sep-rnaseq/wiki/case1-supp)
 
 
-### Mapping and quantification
+### Salmonによる発現量推定
 
-例として、D1_R1.fastq　の処理の手順を示す。
+まず例として、`D1_R1.fastq` の発現量推定を行う。
 
 ```
-$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_D1 -p 2 -r D1_R1.fastq
+$ salmon quant -i At.reference_transcripts.salmon.idx \
+    -l A \
+    -o salmon_out_D1 \
+    -p 2 \
+    -r ~/gitc/data/EX/case1/IlluminaReads/D1_R1.fastq
 ```
 
-注）引数の「D1_R1.fastq」はファイルの存在するパスを指定するか、当該ファイルをカレントディレクトリにコピー（もしくはシンボリックリンク）する必要がある。
+ここでは、RNA-seq readsをreference transcriptomeに対応づけ、各transcriptの発現量を推定している。
 
-outputs => salmon_out_D1/
+解析結果は、-o で指定した出力ディレクトリ salmon_out_D1/ に保存される。主な結果は quant.sf に出力される。中身を確認しておこう。
 
-quant.sf が結果ファイル。中身を確認しておきましょう。
+```
+$ less salmon_out_D1/quant.sf
+```
 
-D1_R1.fastq D2_R1.fastq D3_R1.fastq L1_R1.fastq L2_R1.fastq L3_R1.fastq ６つのシーケンスファイルすべてについて、同様にマッピングを行なう。
+同様に、6つすべてのRNA-seq readファイルについて発現量推定を行う。
 
 ```
 $ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_D1 -p 2 -r D1_R1.fastq
@@ -148,28 +154,40 @@ $ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_L2 -p 2
 $ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_L3 -p 2 -r L3_R1.fastq
 ```
 
-# Differential expression analysis using edgeR
+# edgeRによる発現変動解析
 
-## Prepare count matrix
+## カウント行列の作成
 
-サンプルごとに別々のファイル(quant.sf)に記録されているsalmonのカウントデータを、ひとつのファイルにまとめる。edgeRは、TPMでなくカウントデータを入力としなければいけない。それぞれの、quant.sf　ファイルの、NumReads カラムを抜き出す。salmon のquantmergeサブコマンドを使う。salmon_quant.txt　という名前のファイルに出力することにする。
+Salmonによる発現量推定の結果は、サンプルごとに別々の `quant.sf` ファイルに保存されている。edgeRで複数サンプルを比較するために、各サンプルのカウントデータを1つの行列にまとめる。
 
-salmon quantmerge の使い方
+edgeRによる発現変動解析では、TPMではなくカウントデータを入力として用いる。ここでは、各 `quant.sf` の `NumReads` カラムを取り出し、サンプル間で結合する。
 
-```
-salmon quantmerge --column numreads -o OUTPUT --quants DIR1 DIR2 ...
-```
-* --column : どのカラムのデータを抽出するか。今回 NumReads を抽出するので明示的に指定する必要がある。
-* -o : 出力結果ファイルの名前
-* --quants : 抽出したいquant.sf を含むディレクトリの名前　複数スペースで区切って列挙する。
+`NumReads` は、各transcriptに由来するとSalmonが推定したread数である。multimapping readsなどは確率的に各transcriptへ割り当てられるため、小数値をとることがある。
+
+複数のSalmon出力をまとめるには、`salmon quantmerge` サブコマンドを使う。ここでは、結果を `salmon_quant.txt` というファイルに出力する。
+
+`salmon quantmerge` の基本的な使い方は以下の通りである。
+
 
 ```bash
-$salmon quantmerge --column numreads -o salmon_quant.txt --quants salmon_out_D1 salmon_out_D2 salmon_out_D3 salmon_out_L1 salmon_out_L2 salmon_out_L3
+$ salmon quantmerge --column numreads -o OUTPUT --quants DIR1 DIR2 ...
 ```
 
-出力結果のsalmon_quant.txt を確認しよう
+* --column：抽出するカラムを指定する。今回は NumReads を使用するため、numreads を指定する。
+* -o：出力ファイル名を指定する。
+* --quants：quant.sf を含むSalmonの出力ディレクトリを指定する。複数のディレクトリをスペースで区切って列挙する。
 
+6サンプルの NumReads を1つのファイルにまとめる。
+
+```bash
+$ salmon quantmerge --column numreads -o salmon_quant.txt \
+    --quants salmon_out_D1 salmon_out_D2 salmon_out_D3 \
+    salmon_out_L1 salmon_out_L2 salmon_out_L3
 ```
+
+出力された salmon_quant.txt の中身を確認しよう。
+
+```bash
 $ head salmon_quant.txt
 Name	salmon_out_D1	salmon_out_D2	salmon_out_D3	salmon_out_L1	salmon_out_L2	salmon_out_L3
 AT5G67620.1	0	0	0	0	0	1
@@ -184,24 +202,8 @@ AT5G67440.1	3	2	9	15	10	5
 ...
 ```
 
+各行がtranscript、各列がRNA-seqサンプルに対応するカウント行列が作成されたことを確認する。
 
-〜〜〜参考スタート〜〜〜
-
-注）以下は数回前のコースまでに使ったrubyスクリプトを使ったカウントマトリックスの作成法です。今回は上記の通りsalmon quantmerge で同じことが実現できますので、rubyスクリプトは不要です。ただ、参考までに記録を残しておきます。（スクリプトは改造して応用が効くので、参考したい方のために）。
-
-サンプルごとに別々のファイルに記録されているsalmonのカウントデータを、ひとつのファイルにまとめる。edgeRは、TPMでなくカウントデータを入力としなければいけない。それぞれの、quant.sf　ファイルの、NumReads カラムを抜き出す。この作業にはやや煩雑なテキストデータ処理を要するので、筆者が用意したRubyスクリプトmerge_salmon_quant.rb`を使って欲しい。スクリプトは、~/gitc/data/EX/case1/ にある。
-
-```
-(使い方)
-$ruby merge_salmon_quant.rb dir1 dir2 dir3 ...
-(dir1, dir2 はsalmonの出力ディレクトリ。それぞれ、quant.sf ファイルが含まれていることを前提としている)
-
-(今回のケースでの実行例)
-ruby merge_salmon_quant.rb salmon_out_D1 salmon_out_D2 salmon_out_D3 salmon_out_L1 salmon_out_L2 salmon_out_L3 > salmon_quant.txt
-```
-=> salmon_quant.txt
-
-〜〜〜参考終わり〜〜〜
 
 ## Data check and scatter plot
 
