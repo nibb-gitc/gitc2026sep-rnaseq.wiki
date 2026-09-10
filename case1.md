@@ -393,8 +393,40 @@ AT4G14130.1  -6.105307  9.702112 4.758250e-103  1.299098e-99
 > write.table(de.sorted$table, "de.txt", sep="\t", quote=F)
 ```
 
-### Biological interpretation of DEGs
 
+## Result evaluation
+
+有意に発現変動している遺伝子がいくつあるか確認してみよう。
+
+例えば、明条件（L）で暗条件（D）より2倍以上高発現し（`logFC > log2(2)`）、かつFDR < 0.01の遺伝子数は、以下のように求められる。
+
+```R
+> sum(de.sorted$table$FDR<0.01 & de.sorted$table$logFC > log2(2))
+```
+
+edgeRに含まれる decideTests() 関数を使うと、発現上昇、発現低下、有意差なしの遺伝子数をまとめて確認できる。
+
+```R
+> summary(decideTests(de, p.value=0.01, lfc=1))
+         L-D
+Down     504
+NotSig 25891
+Up       907
+```
+
+ここでは L - D の比較を行っているため、
+
+- Up：LでDより発現が高い遺伝子
+- Down：LでDより発現が低い遺伝子
+- NotSig：指定した条件では有意な発現変動が認められない遺伝子
+
+を表す。
+
+lfc=1 は、絶対値で1以上のlog2 fold-change、すなわち2倍以上の発現差を条件としている。
+
+注）edgeRのバージョンによって結果は多少異なる。古いedgeR ver.3系では decideTestsDGE() が使用される。
+
+### Biological interpretation of DEGs
 
 発現変動解析で上位に検出された遺伝子について、その生物学的な意味を調べてみよう。
 
@@ -411,31 +443,12 @@ https://www.ncbi.nlm.nih.gov/gene/839870
 
 このように、発現変動解析では統計的に有意な遺伝子を列挙するだけでなく、上位遺伝子の機能を調べ、実験条件と整合する変化が得られているかを確認することが重要である。
 
-## Result evaluation
-
-有意に発現変動している遺伝子がいくつあるか確認してみよう。
-
-例えば、明条件（L）で暗条件（D）より2倍以上高発現し（`logFC > log2(2)`）、かつFDR < 0.01の遺伝子数は、以下のように求められる。
-
-```R
-> sum(de.sorted$table$FDR<0.01 & de.sorted$table$logFC > log2(2))
-```
-
-edgeRに含まれる decideTests() 関数を使うと、発現上昇、発現低下、有意差なしの遺伝子数をまとめて確認できる。
-
-```R
-> summary(decideTestsDGE(de, p.value=0.01, lfc=1))
-         L-D
-Down     504
-NotSig 25891
-Up       907
-```
-
-(edgeRのバージョンによって多少結果は異なる)。
-
-
 
 ## Revision History
+
+### 2026-9-10
+
+* 文章をブラッシュアップ、補足説明を追加。edgeR ver.4 に沿った記述に更新。
 
 ### 2024-7-31
 
