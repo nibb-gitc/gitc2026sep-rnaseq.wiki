@@ -1,6 +1,6 @@
 # Case study 1: Transcript-based RNA-seq pipeline
 
-last updated: August 1, 2024
+last updated: September 10, 2026
 
 Copyright: Shuji Shigenobu <shige@nibb.ac.jp> (NIBB)
 
@@ -279,21 +279,30 @@ AT5G67490.1 2.00  8 10.000 14 11.000 11
 
 同じ条件のbiological replicates同士と、異なる条件のサンプル間で、点の分布にどのような違いがあるか観察してみよう。
 
-## edgeR Data import
+## Prepare data for edgeR analysis
 
 ```R
 > library(edgeR)
 
 > category <- c("D", "D", "D", "L", "L", "L")
 
-> D <- DGEList(dat, group=category)           # import table into edgeR
+# カウントデータとグループ情報から、edgeRの DGEList オブジェクトを作成する。
+> D <- DGEList(dat, group=category) 
 ```
 
 ## TMM normalization
 
-```R
-> D <- calcNormFactors(D, method="TMM")
+TMM法を用いてサンプル間のnormalizationを行う。
 
+```R
+> D <- normLibSizes(D, method="TMM")
+```
+
+注）古いedgeR ver.3系では、normLibSizes() の代わりに calcNormFactors() を使用する。
+
+計算結果を確認する。
+
+```
 > D$samples                                
    group lib.size norm.factors
 D1     D   232200    1.0893989
@@ -302,29 +311,48 @@ D3     D   237463    1.0644724
 L1     L   362196    0.9139904
 L2     L   316769    0.9179276
 L3     L   328381    0.9462179
+```
 
-# dump normalized count data
+TMM normalization後のCPMを計算し、タブ区切りテキストファイルとして出力する。
+
+```R
 > D.cpm.tmm <- cpm(D, normalized.lib.size=T)
 > write.table(D.cpm.tmm, file="cpm.tmm.txt", sep="\t", quote=F)
 ```
-注）edgeR ver.4以上では、``calcNormFactors``の代わりに``normLibSizes``を使う。
 
 
 ## Differential expression analysis
 
+edgeRでは、RNA-seqのカウントデータを負の二項分布でモデル化する。まず、biological replicates間のばらつきを表すdispersionを推定する。
+
 ```R
 > D <- estimateDisp(D)                # estimate common dispersion and tagwise dispersion
+```
 
+推定されたdispersionを確認する。
 
+```R
 > D$common.dispersion
 [1] 0.02764591
 > summary(D$tagwise.dispersion)
    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.
 0.02070 0.03587 0.11010 0.10972 0.18205 0.29842
+```
 
+次に、暗条件（D）と明条件（L）の発現量を比較する。
 
-> de <- exactTest(D, pair=c("D", "L"))      # significance test to find differentially expressed genes
-> topTags(de)                               # view the most significant genes
+> de <- exactTest(D, pair=c("D", "L"))
+```
+
+この指定では比較方向は L - D となる。したがって、
+- 正の logFC：明条件（L）で発現が高い
+- 負の logFC：暗条件（D）で発現が高い
+ことを意味する。
+
+発現変動が大きい遺伝子を確認する。
+
+```
+> topTags(de)                               
 Comparison of groups:  L-D
                  logFC    logCPM        PValue           FDR
 AT1G29920.1   8.145632 11.100253 1.362386e-151 3.719586e-147
@@ -339,7 +367,9 @@ AT3G54890.1   5.145765 11.691668 4.676092e-116 1.418518e-112
 AT4G14130.1  -6.105307  9.702112 4.758250e-103  1.299098e-99
 ```
 
-dump DE analysis result
+## Export DE analysis result
+
+全遺伝子の発現変動解析結果を、FDRを含むタブ区切りテキストファイルとして出力する。
 
 ```R
 > de.sorted <- topTags(de, n=nrow(de$table))
