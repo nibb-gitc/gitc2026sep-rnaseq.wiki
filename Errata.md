@@ -48,8 +48,11 @@
 > upsetplot(cprof.up.bp.fisher)
 ```
 
+## 5_RNA-Seq genome base.pdf
+* page25の下2行を以下に修正
 
-<img width="839" height="105" alt="image" src="https://github.com/user-attachments/assets/5b448fc2-9bc8-4cf5-9f08-762e694c3008" />
+得られたcount_2D2L_rep1.gtfを確認する
 
+$ less count_2D2L_rep1.gtf
 
 
