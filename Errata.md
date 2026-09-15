@@ -49,10 +49,10 @@
 ```
 
 
+
 ## 5_RNA-Seq genome base.pdf
 * page25の下2行を以下に修正
-
+```
 得られたcount_2D2L_rep1.gtfを確認する
-
 $ less count_2D2L_rep1.gtf
-
+```
