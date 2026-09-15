@@ -48,3 +48,8 @@
 > upsetplot(cprof.up.bp.fisher)
 ```
 
+
+<img width="839" height="105" alt="image" src="https://github.com/user-attachments/assets/5b448fc2-9bc8-4cf5-9f08-762e694c3008" />
+
+
+
